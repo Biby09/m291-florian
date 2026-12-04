@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Résultats · Focale</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,13 +12,13 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="1-filtres.html">Focale<span class="logo-dot">.</span></a>
-      <form class="search" role="search">
-        <label for="q" class="visually-hidden">Rechercher un appareil</label>
-        <input id="q" type="search" placeholder="Rechercher un appareil, une monture…">
+      <a class="logo" href="index.html">Focale<span class="logo-dot">.</span></a>
+      <form class="search" role="search" action="2-resultats.html">
+        <label for="recherche" class="visually-hidden">Chercher un appareil, une marque ou une monture</label>
+        <input id="recherche" name="q" type="search" placeholder="Rechercher un appareil, une monture…">
       </form>
       <nav aria-label="Navigation principale">
-        <a class="compare-link" href="3-comparaison.html">Comparateur <span class="badge" aria-label="3 appareils">3</span></a>
+        <a class="compare-link" href="3-comparaison.html">Comparateur <span class="badge" hidden>0</span></a>
       </nav>
     </div>
   </header>
@@ -27,27 +27,40 @@
     <section class="screen" id="resultats" aria-labelledby="t-resultats">
       <div class="container">
         <p class="screen-label">2. Choix</p>
-        <a class="back-link" href="1-filtres.html">← Retour aux filtres</a>
+        <a class="back-link" href="index.html">← Retour aux filtres</a>
         <div class="section-head">
           <h1 id="t-resultats">Résultats</h1>
           <p class="count" id="compte"></p>
-          <a class="btn btn-secondary" href="1-filtres.html">Filtres</a>
+          <a class="btn btn-secondary" href="index.html">Filtres</a>
         </div>
         <p id="etat" class="etat" role="status"></p>
+        <p id="resume-filtres" class="resume-filtres" hidden>Filtres de l'accueil appliqués · <a id="lien-filtres" href="index.html">Modifier les filtres</a></p>
+        <p id="aucun-resultat" class="etat" hidden>Aucun appareil ne correspond à votre recherche ou à vos filtres.</p>
+
+
         <ul class="product-grid" id="liste-cartes"></ul>
         <!-- Dessin repris par app.js pour chaque carte -->
         <template id="modele-illustration"><svg class="camera-illu" viewBox="0 0 120 84" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M10 26 h26 l4 -12 h24 l4 12 h42 a6 6 0 0 1 6 6 v40 a6 6 0 0 1 -6 6 h-100 a6 6 0 0 1 -6 -6 v-40 a6 6 0 0 1 6 -6 z"/><path d="M84 26 v-6 h16 v6"/><circle cx="54" cy="52" r="23"/><circle cx="54" cy="52" r="16" stroke-width="2"/><circle cx="54" cy="52" r="9"/><path d="M4 36 h8 M4 62 h8" stroke-width="2.5"/></g><circle cx="54" cy="52" r="3.5" fill="currentColor"/><rect x="92" y="34" width="12" height="7" rx="1.5" fill="currentColor"/></svg></template>
         <div class="actions">
-          <p class="result-count">3 appareils sélectionnés</p>
-          <a class="btn btn-primary" href="3-comparaison.html">Comparer (3)</a>
+          <p class="result-count" id="compte-selection" aria-live="polite">Aucun appareil sélectionné</p>
+          <a class="btn btn-primary" id="bouton-comparer" href="3-comparaison.html">Comparer (0)</a>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Navigation mobile : barre fixe en bas de l'écran (cachée à partir de 768 px) -->
+  <nav class="nav-mobile" aria-label="Navigation mobile">
+    <a class="nav-mobile-lien" id="nav-filtres" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>Filtres</span></a>
+    <a class="nav-mobile-lien" id="nav-resultats" href="2-resultats.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg><span>Résultats</span></a>
+    <a class="nav-mobile-lien compare-link" id="nav-comparer" href="3-comparaison.html"><span class="nav-mobile-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="7" height="14"/><rect x="14" y="5" width="7" height="14"/></svg><span class="badge" hidden>0</span></span><span>Comparer</span></a>
+  </nav>
+
   <footer class="site-footer">
-    <div class="container"><p>Focale · données mises à jour le 25.09.2026</p></div>
+    <div class="container"><p>Focale · données mises à jour le 25.09.2026 · <a href="credits.html">Crédits photos</a></p></div>
   </footer>
-  <script src="../../app.js"></script>
+  <script src="js/outils.js"></script>
+  <script src="js/filtres.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

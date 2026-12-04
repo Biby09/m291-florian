@@ -2,23 +2,26 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Filtres · Focale</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" id="piste-css" href="style.css">
+  <script src="js/outils.js" defer></script>
   <script src="js/curseurs.js" defer></script>
+  <script src="js/filtres.js" defer></script>
+  <script src="js/accueil.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="1-filtres.html">Focale<span class="logo-dot">.</span></a>
-      <form class="search" role="search">
-        <label for="q" class="visually-hidden">Rechercher un appareil</label>
-        <input id="q" type="search" placeholder="Rechercher un appareil, une monture…">
+      <a class="logo" href="index.html">Focale<span class="logo-dot">.</span></a>
+      <form class="search" role="search" action="2-resultats.html">
+        <label for="recherche" class="visually-hidden">Chercher un appareil, une marque ou une monture</label>
+        <input id="recherche" name="q" type="search" placeholder="Rechercher un appareil, une monture…">
       </form>
       <nav aria-label="Navigation principale">
-        <a class="compare-link" href="3-comparaison.html">Comparateur <span class="badge" aria-label="3 appareils">3</span></a>
+        <a class="compare-link" href="3-comparaison.html">Comparateur <span class="badge" hidden>0</span></a>
       </nav>
     </div>
   </header>
@@ -29,65 +32,67 @@
         <p class="screen-label">1. Filtres</p>
         <h1 id="t-filtres">Filtres</h1>
         <p class="lead">Les mêmes termes techniques pour toutes les marques.</p>
-        <form class="filters" action="2-resultats.html">
+        <form class="filters" id="form-filtres" action="2-resultats.html">
+        <!-- Les appareils déjà cochés pour la comparaison suivent la recherche -->
+        <input type="hidden" name="ids" id="champ-ids">
         <fieldset class="filter-card">
           <legend>Capteur</legend>
-          <div class="checks"><div class="check"><input type="checkbox" id="capteur-0"><label for="capteur-0">Moyen format</label></div><div class="check"><input type="checkbox" id="capteur-1" checked><label for="capteur-1">Plein format</label></div><div class="check"><input type="checkbox" id="capteur-2"><label for="capteur-2">APS-C</label></div><div class="check"><input type="checkbox" id="capteur-3"><label for="capteur-3">Micro 4/3</label></div></div>
+          <div class="checks"><div class="check"><input type="checkbox" id="capteur-0" name="capteur" value="Moyen format"><label for="capteur-0">Moyen format</label></div><div class="check"><input type="checkbox" id="capteur-1" name="capteur" value="Plein format"><label for="capteur-1">Plein format</label></div><div class="check"><input type="checkbox" id="capteur-2" name="capteur" value="APS-C"><label for="capteur-2">APS-C</label></div><div class="check"><input type="checkbox" id="capteur-3" name="capteur" value="Micro 4/3"><label for="capteur-3">Micro 4/3</label></div></div>
         </fieldset>
         <fieldset class="filter-card">
           <legend>Résolution</legend>
-          <p class="range-output">20 – 60 Mpx</p>
-          <div class="range" data-unit="Mpx" style="--from:11.1%;--to:55.6%">
+          <p class="range-output">10 – 110 Mpx</p>
+          <div class="range" data-unit="Mpx" style="--from:0%;--to:100%">
             <span class="range-track"></span><span class="range-fill"></span>
-            <input class="range-input" type="range" min="10" max="100" step="1" value="20" aria-label="Résolution minimale" aria-valuetext="20 Mpx">
-            <input class="range-input" type="range" min="10" max="100" step="1" value="60" aria-label="Résolution maximale" aria-valuetext="60 Mpx">
+            <input class="range-input" type="range" min="10" max="110" step="1" value="10" aria-label="Résolution minimale" aria-valuetext="10 Mpx">
+            <input class="range-input" type="range" min="10" max="110" step="1" value="110" aria-label="Résolution maximale" aria-valuetext="110 Mpx">
           </div>
           <div class="range-values">
-            <div class="field"><label for="reso-min">Min (Mpx)</label><input id="reso-min" type="text" inputmode="numeric" value="20"></div>
-            <div class="field"><label for="reso-max">Max (Mpx)</label><input id="reso-max" type="text" inputmode="numeric" value="60"></div>
+            <div class="field"><label for="reso-min">Min (Mpx)</label><input id="reso-min" name="resoMin" type="text" inputmode="numeric" value="10"></div>
+            <div class="field"><label for="reso-max">Max (Mpx)</label><input id="reso-max" name="resoMax" type="text" inputmode="numeric" value="110"></div>
           </div>
         </fieldset>
         <fieldset class="filter-card">
           <legend>Autofocus</legend>
-          <div class="checks"><div class="check"><input type="checkbox" id="af-0" checked><label for="af-0">Détection de l'œil</label></div><div class="check"><input type="checkbox" id="af-1"><label for="af-1">Détection de sujets</label></div><div class="check"><input type="checkbox" id="af-2"><label for="af-2">Suivi 3D</label></div></div>
+          <div class="checks"><div class="check"><input type="checkbox" id="af-0" name="af" value="oeil"><label for="af-0">Détection de l'œil</label></div><div class="check"><input type="checkbox" id="af-1" name="af" value="sujets"><label for="af-1">Détection de sujets (animaux, véhicules…)</label></div></div>
         </fieldset>
         <fieldset class="filter-card">
           <legend>Stabilisation</legend>
-          <div class="checks"><div class="check"><input type="checkbox" id="stab-0" checked><label for="stab-0">Stabilisation capteur (IBIS)</label></div><div class="check"><input type="checkbox" id="stab-1" checked><label for="stab-1">Efficacité ≥ 5 IL (CIPA)</label></div><div class="check"><input type="checkbox" id="stab-2"><label for="stab-2">Stabilisation numérique vidéo</label></div></div>
+          <div class="checks"><div class="check"><input type="checkbox" id="stab-0" name="stab" value="ibis"><label for="stab-0">Stabilisation capteur (IBIS)</label></div><div class="check"><input type="checkbox" id="stab-1" name="stab" value="5il"><label for="stab-1">Efficacité ≥ 5 IL (CIPA)</label></div></div>
         </fieldset>
         <fieldset class="filter-card">
-          <legend>ISO</legend>
-          <p class="range-output">100 – 51 200</p>
-          <div class="range" data-steps="50,100,200,400,800,1600,3200,6400,12800,25600,51200,102400,204800" style="--from:8.3%;--to:83.3%">
+          <legend>ISO max natif</legend>
+          <p class="range-output">12 800 – 204 800</p>
+          <div class="range" data-steps="12800,25600,51200,102400,204800" style="--from:0%;--to:100%">
             <span class="range-track"></span><span class="range-fill"></span>
-            <input class="range-input" type="range" min="0" max="12" step="1" value="1" aria-label="ISO minimum" aria-valuetext="ISO 100">
-            <input class="range-input" type="range" min="0" max="12" step="1" value="10" aria-label="ISO maximum" aria-valuetext="ISO 51 200">
+            <input class="range-input" type="range" min="0" max="4" step="1" value="0" aria-label="ISO max natif, au moins" aria-valuetext="ISO 12 800">
+            <input class="range-input" type="range" min="0" max="4" step="1" value="4" aria-label="ISO max natif, au plus" aria-valuetext="ISO 204 800">
           </div>
           <div class="range-values">
-            <div class="field"><label for="iso-min">Min (ISO)</label><input id="iso-min" type="text" inputmode="numeric" value="100"></div>
-            <div class="field"><label for="iso-max">Max (ISO)</label><input id="iso-max" type="text" inputmode="numeric" value="51 200"></div>
+            <div class="field"><label for="iso-min">Min (ISO)</label><input id="iso-min" name="isoMin" type="text" inputmode="numeric" value="12 800"></div>
+            <div class="field"><label for="iso-max">Max (ISO)</label><input id="iso-max" name="isoMax" type="text" inputmode="numeric" value="204 800"></div>
           </div>
         </fieldset>
         <fieldset class="filter-card">
           <legend>Vidéo</legend>
-          <div class="checks"><div class="check"><input type="checkbox" id="video-0" checked><label for="video-0">4K 60p</label></div><div class="check"><input type="checkbox" id="video-1" checked><label for="video-1">10 bits</label></div><div class="check"><input type="checkbox" id="video-2" checked><label for="video-2">Profil Log</label></div></div>
+          <div class="checks"><div class="check"><input type="checkbox" id="video-0" name="video" value="4k60p"><label for="video-0">4K 60p</label></div><div class="check"><input type="checkbox" id="video-1" name="video" value="10bits"><label for="video-1">10 bits</label></div><div class="check"><input type="checkbox" id="video-2" name="video" value="log"><label for="video-2">Profil Log</label></div></div>
         </fieldset>
         <fieldset class="filter-card">
-          <legend>Prix</legend>
-          <p class="range-output">1 000 – 3 500 CHF</p>
-          <div class="range" data-unit="CHF" style="--from:16.7%;--to:58.3%">
+          <legend>Prix de lancement</legend>
+          <p class="range-output">0 – 9 000 USD</p>
+          <div class="range" data-unit="USD" style="--from:0%;--to:100%">
             <span class="range-track"></span><span class="range-fill"></span>
-            <input class="range-input" type="range" min="0" max="6000" step="100" value="1000" aria-label="Prix minimum" aria-valuetext="1 000 CHF">
-            <input class="range-input" type="range" min="0" max="6000" step="100" value="3500" aria-label="Prix maximum" aria-valuetext="3 500 CHF">
+            <input class="range-input" type="range" min="0" max="9000" step="100" value="0" aria-label="Prix minimum" aria-valuetext="0 USD">
+            <input class="range-input" type="range" min="0" max="9000" step="100" value="9000" aria-label="Prix maximum" aria-valuetext="9 000 USD">
           </div>
           <div class="range-values">
-            <div class="field"><label for="prix-min">Min (CHF)</label><input id="prix-min" type="text" inputmode="numeric" value="1 000"></div>
-            <div class="field"><label for="prix-max">Max (CHF)</label><input id="prix-max" type="text" inputmode="numeric" value="3 500"></div>
+            <div class="field"><label for="prix-min">Min (USD)</label><input id="prix-min" name="prixMin" type="text" inputmode="numeric" value="0"></div>
+            <div class="field"><label for="prix-max">Max (USD)</label><input id="prix-max" name="prixMax" type="text" inputmode="numeric" value="9 000"></div>
           </div>
         </fieldset>
           <div class="actions">
-            <p class="result-count">24 appareils correspondent</p>
-            <button type="button" class="btn btn-ghost">Réinitialiser</button>
+            <p class="result-count" id="compteur" aria-live="polite">Calcul en cours…</p>
+            <button type="button" class="btn btn-ghost" id="reinitialiser">Réinitialiser</button>
             <button type="submit" class="btn btn-primary">Voir les résultats</button>
           </div>
         </form>
@@ -95,8 +100,15 @@
     </section>
   </main>
 
+  <!-- Navigation mobile : barre fixe en bas de l'écran (cachée à partir de 768 px) -->
+  <nav class="nav-mobile" aria-label="Navigation mobile">
+    <a class="nav-mobile-lien" id="nav-filtres" href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>Filtres</span></a>
+    <a class="nav-mobile-lien" id="nav-resultats" href="2-resultats.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg><span>Résultats</span></a>
+    <a class="nav-mobile-lien compare-link" id="nav-comparer" href="3-comparaison.html"><span class="nav-mobile-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="7" height="14"/><rect x="14" y="5" width="7" height="14"/></svg><span class="badge" hidden>0</span></span><span>Comparer</span></a>
+  </nav>
+
   <footer class="site-footer">
-    <div class="container"><p>Focale · données mises à jour le 25.09.2026</p></div>
+    <div class="container"><p>Focale · données mises à jour le 25.09.2026 · <a href="credits.html">Crédits photos</a></p></div>
   </footer>
 </body>
 </html>

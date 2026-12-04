@@ -2,7 +2,7 @@
 
 Une ligne par texte écrit à la main dans **une** carte de votre `index.html` (semaine 9). Prenez les étiquettes dans `etiquettes.md` (semaine 10).
 
-Carte relevée : « Appareil 1 » de l'écran Résultats, [e3/e3-1/2-resultats.html](e3/e3-1/2-resultats.html).
+Carte relevée : « Appareil 1 » de l'écran Résultats, [app/2-resultats.html](app/2-resultats.html).
 
 ## La carte
 

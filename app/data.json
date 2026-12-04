@@ -18,7 +18,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 2499
+    "prixLancementUsd": 2499,
+    "image": "img/sony-alpha-7-iv.jpg",
+    "imageCredit": "Photo : Henry Söderlund, CC BY 2.0, Wikimedia Commons"
   },
   {
     "id": 2,
@@ -39,7 +41,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 2499
+    "prixLancementUsd": 2499,
+    "image": "img/canon-eos-r6-mark-ii.jpg",
+    "imageCredit": "Photo : Henry Söderlund, CC BY 2.0, Wikimedia Commons"
   },
   {
     "id": 3,
@@ -60,7 +64,9 @@
     "video4k60p": true,
     "video10Bits": false,
     "videoLog": false,
-    "prixLancementUsd": 2999
+    "prixLancementUsd": 2999,
+    "image": "img/nikon-z7-ii.png",
+    "imageCredit": "Photo : Florstein (Telegram:WikiPhoto.Space), CC BY-SA 4.0, Wikimedia Commons"
   },
   {
     "id": 4,
@@ -81,7 +87,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 1699
+    "prixLancementUsd": 1699,
+    "image": "img/fujifilm-x-t5.jpg",
+    "imageCredit": "Photo : 昼落ち, CC BY-SA 4.0, Wikimedia Commons"
   },
   {
     "id": 5,
@@ -102,7 +110,9 @@
     "video4k60p": false,
     "video10Bits": false,
     "videoLog": false,
-    "prixLancementUsd": 8199
+    "prixLancementUsd": 8199,
+    "image": "img/hasselblad-x2d-100c.jpg",
+    "imageCredit": "Photo : Sebastian Nizan, CC0, Wikimedia Commons (édition Earth Explorer)"
   },
   {
     "id": 6,
@@ -123,7 +133,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 3899
+    "prixLancementUsd": 3899,
+    "image": "img/sony-alpha-7r-v.jpg",
+    "imageCredit": "Photo : PantheraLeo1359531, CC BY 4.0, Wikimedia Commons"
   },
   {
     "id": 7,
@@ -144,7 +156,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 2199
+    "prixLancementUsd": 2199,
+    "image": "img/sony-alpha-7c-ii.jpg",
+    "imageCredit": "Photo : 昼落ち, CC0, Wikimedia Commons"
   },
   {
     "id": 8,
@@ -165,7 +179,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 1399
+    "prixLancementUsd": 1399,
+    "image": "img/sony-alpha-6700.jpg",
+    "imageCredit": "Photo : Henry Söderlund, CC BY 2.0, Wikimedia Commons"
   },
   {
     "id": 9,
@@ -186,7 +202,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 5999
+    "prixLancementUsd": 5999,
+    "image": "img/sony-alpha-9-iii.jpg",
+    "imageCredit": "Photo : 昼落ち, CC0, Wikimedia Commons"
   },
   {
     "id": 10,
@@ -207,7 +225,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 6499
+    "prixLancementUsd": 6499,
+    "image": "img/sony-alpha-1-ii.jpg",
+    "imageCredit": "Photo : BobSmith810, CC BY 4.0, Wikimedia Commons"
   },
   {
     "id": 11,
@@ -228,7 +248,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 3899
+    "prixLancementUsd": 3899,
+    "image": "img/canon-eos-r5.jpg",
+    "imageCredit": "Photo : Harrison Jones, CC BY-SA 4.0, Wikimedia Commons"
   },
   {
     "id": 12,
@@ -249,7 +271,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 4299
+    "prixLancementUsd": 4299,
+    "image": "img/canon-eos-r5-mark-ii.jpg",
+    "imageCredit": "Photo : D. Benjamin Miller, CC0, Wikimedia Commons"
   },
   {
     "id": 13,
@@ -270,7 +294,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 1499
+    "prixLancementUsd": 1499,
+    "image": "img/canon-eos-r8.jpg",
+    "imageCredit": "Photo : 昼落ち, CC BY-SA 4.0, Wikimedia Commons"
   },
   {
     "id": 14,
@@ -291,7 +317,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 1499
+    "prixLancementUsd": 1499,
+    "image": "img/canon-eos-r7.jpg",
+    "imageCredit": "Photo : Henry Söderlund, CC BY 2.0, Wikimedia Commons"
   },
   {
     "id": 15,
@@ -312,7 +340,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": false,
-    "prixLancementUsd": 979
+    "prixLancementUsd": 979,
+    "image": "img/canon-eos-r10.jpg",
+    "imageCredit": "Photo : PJ, CC BY 4.0, Wikimedia Commons"
   },
   {
     "id": 16,
@@ -333,7 +363,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 5999
+    "prixLancementUsd": 5999,
+    "image": "img/canon-eos-r3.jpg",
+    "imageCredit": "Photo : Harrison Jones, CC BY-SA 4.0, Wikimedia Commons"
   },
   {
     "id": 17,
@@ -354,7 +386,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 3999
+    "prixLancementUsd": 3999,
+    "image": "img/nikon-z8.jpg",
+    "imageCredit": "Photo : 昼落ち, CC BY-SA 4.0, Wikimedia Commons"
   },
   {
     "id": 18,
@@ -375,7 +409,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 5499
+    "prixLancementUsd": 5499,
+    "image": "img/nikon-z9.jpg",
+    "imageCredit": "Photo : 昼落ち, CC BY-SA 4.0, Wikimedia Commons"
   },
   {
     "id": 19,
@@ -396,7 +432,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 2499
+    "prixLancementUsd": 2499,
+    "image": "img/nikon-z6-iii.jpg",
+    "imageCredit": "Photo : 昼落ち, CC0, Wikimedia Commons"
   },
   {
     "id": 20,
@@ -417,7 +455,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 1999
+    "prixLancementUsd": 1999,
+    "image": "img/nikon-zf.jpg",
+    "imageCredit": "Photo : 昼落ち, CC0, Wikimedia Commons"
   },
   {
     "id": 21,
@@ -438,7 +478,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 1699
+    "prixLancementUsd": 1699,
+    "image": "img/nikon-z5-ii.jpg",
+    "imageCredit": "Photo : TTTNIS, CC0, Wikimedia Commons"
   },
   {
     "id": 22,
@@ -459,7 +501,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 909
+    "prixLancementUsd": 909,
+    "image": "img/nikon-z50-ii.jpg",
+    "imageCredit": "Photo : 昼落ち, CC0, Wikimedia Commons"
   },
   {
     "id": 23,
@@ -480,7 +524,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 2499
+    "prixLancementUsd": 2499,
+    "image": "img/fujifilm-x-h2s.jpg",
+    "imageCredit": "Photo : 昼落ち, CC BY-SA 4.0, Wikimedia Commons"
   },
   {
     "id": 24,
@@ -501,7 +547,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 1999
+    "prixLancementUsd": 1999,
+    "image": "img/fujifilm-x-h2.jpg",
+    "imageCredit": "Photo : 昼落ち, CC BY-SA 4.0, Wikimedia Commons"
   },
   {
     "id": 25,
@@ -522,7 +570,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 7499
+    "prixLancementUsd": 7499,
+    "image": "img/fujifilm-gfx100-ii.jpg",
+    "imageCredit": "Photo : 昼落ち, CC BY 4.0, Wikimedia Commons"
   },
   {
     "id": 26,
@@ -543,7 +593,9 @@
     "video4k60p": false,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 4999
+    "prixLancementUsd": 4999,
+    "image": "img/fujifilm-gfx100s-ii.jpg",
+    "imageCredit": "Photo : 昼落ち, CC0, Wikimedia Commons"
   },
   {
     "id": 27,
@@ -564,7 +616,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 1999
+    "prixLancementUsd": 1999,
+    "image": "img/panasonic-lumix-s5-ii.jpg",
+    "imageCredit": "Photo : 昼落ち, CC BY-SA 4.0, Wikimedia Commons"
   },
   {
     "id": 28,
@@ -585,7 +639,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 1899
+    "prixLancementUsd": 1899,
+    "image": "img/panasonic-lumix-g9-ii.jpg",
+    "imageCredit": "Photo : 昼落ち, CC0, Wikimedia Commons"
   },
   {
     "id": 29,
@@ -606,7 +662,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 2199
+    "prixLancementUsd": 2199,
+    "image": "img/panasonic-lumix-gh6.jpg",
+    "imageCredit": "Photo : Peachyeung316, CC BY-SA 4.0, Wikimedia Commons"
   },
   {
     "id": 30,
@@ -627,7 +685,9 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 2399
+    "prixLancementUsd": 2399,
+    "image": "img/om-system-om-1-mark-ii.jpg",
+    "imageCredit": "Photo : Henry Söderlund, CC BY 2.0, Wikimedia Commons"
   },
   {
     "id": 31,
@@ -648,6 +708,8 @@
     "video4k60p": true,
     "video10Bits": true,
     "videoLog": true,
-    "prixLancementUsd": 6995
+    "prixLancementUsd": 6995,
+    "image": "img/leica-sl3.jpg",
+    "imageCredit": "Photo : ScribblingGeek, CC BY-SA 4.0, Wikimedia Commons"
   }
 ]

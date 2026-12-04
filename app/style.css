@@ -73,6 +73,7 @@
     --header-bg: #000000;
     --header-text: #FFFFFF;
     --header-h: 64px;
+    --nav-h: 64px; /* barre de navigation mobile, en bas */
     --header-border: 1px solid #2B2F35;
     --search-bg: #16181B;
     --search-text: #EDEEF0;
@@ -293,7 +294,7 @@ a {
     opacity: 1;
 }
 
-nav {
+.site-header nav {
     justify-self: end;
 }
 
@@ -399,6 +400,17 @@ h3 {
 
 .etat:empty {
     display: none;
+}
+
+/* Rappel des filtres actifs sur la page Résultats */
+.resume-filtres {
+    margin-bottom: var(--space-l);
+    color: var(--color-muted);
+}
+
+.resume-filtres a {
+    color: var(--link-color);
+    font-weight: var(--fw-strong);
 }
 
 .section-head .count {
@@ -775,6 +787,35 @@ input[type="checkbox"]:checked {
     color: var(--media-fg);
 }
 
+/* Photo de l'appareil (data.json → image) : elle remplit le cadre,
+   les coins de visée restent par-dessus, la grille des tiers est retirée */
+.product-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-media.avec-photo::before {
+    display: none;
+}
+
+.fiche-photo {
+    margin: 0;
+}
+
+.photo-credit {
+    margin-top: var(--space-xs);
+    font-size: var(--fs-small);
+    color: var(--color-muted);
+}
+
+.site-footer a {
+    color: inherit;
+    text-decoration: underline;
+}
+
 /* Coins de visée */
 .product-media::after {
     --c: var(--vf-color);
@@ -916,6 +957,8 @@ input[type="checkbox"]:checked {
 }
 
 .product-media.small {
+    width: 220px;
+    max-width: 100%;
     aspect-ratio: 16 / 9;
     border-radius: var(--radius-media);
     margin-bottom: var(--space-s);
@@ -941,6 +984,27 @@ a.device-name:hover {
     font-size: var(--fs-small);
     color: var(--color-muted);
     font-weight: normal;
+}
+
+/* Comparaison dynamique : retirer un appareil, « + » en lien, badge vide caché */
+.device-remove {
+    justify-self: start;
+    font-size: var(--fs-small);
+    font-weight: var(--fw-strong);
+    color: var(--color-muted);
+    text-decoration: underline;
+}
+
+.device-remove:hover {
+    color: var(--color-text);
+}
+
+a.btn-round {
+    text-decoration: none;
+}
+
+.badge[hidden] {
+    display: none;
 }
 
 .device-link-hint {
@@ -1103,6 +1167,185 @@ a.device-name:hover {
     font-size: var(--fs-small);
     color: var(--footer-text);
     background: var(--footer-bg);
+}
+
+/* Mobile uniquement (< 768px) : navigation en bas de l'écran
+   Exception à la règle « mobile first » : ces réglages n'existent que sur
+   mobile, les mettre ici évite de devoir les annuler pour les grands écrans.
+   ========================================================================== */
+.nav-mobile {
+    display: none;
+}
+
+@media (max-width: 767px) {
+
+    /* Barre du bas plus basse que le header */
+    :root {
+        --nav-h: 56px;
+    }
+
+    /* La page laisse la place à la barre du bas (et à la zone de l'iPhone) */
+    body {
+        padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom));
+    }
+
+    .screen {
+        padding: var(--space-l) 0;
+    }
+
+    /* Header : logo et recherche ; « Comparateur » passe dans la barre du bas */
+    .site-header nav {
+        display: none;
+    }
+
+    /* Barre de navigation fixe en bas */
+    .nav-mobile {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+        padding-bottom: env(safe-area-inset-bottom);
+        background: var(--header-bg);
+        border-top: var(--header-border);
+    }
+
+    .nav-mobile-lien {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        margin-top: -1px;
+        border-top: 2px solid transparent;
+        font-size: 11px;
+        letter-spacing: .02em;
+        font-weight: var(--fw-strong);
+        color: var(--color-muted);
+        text-decoration: none;
+    }
+
+    .nav-mobile-lien svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+    }
+
+    .nav-mobile-lien[aria-current="page"] {
+        color: var(--color-accent);
+        border-top-color: var(--color-accent);
+    }
+
+    .nav-mobile-lien:focus-visible {
+        outline-offset: -3px;
+    }
+
+    .nav-mobile-icone {
+        position: relative;
+        display: grid;
+    }
+
+    .nav-mobile-icone .badge {
+        position: absolute;
+        top: -6px;
+        right: -14px;
+        font-size: .7rem;
+    }
+
+    /* Boutons d'action collés au-dessus de la barre du bas :
+       « Voir les résultats » (accueil) et « Comparer (N) » (résultats) */
+    .filters .actions,
+    .screen>.container>.actions {
+        position: sticky;
+        bottom: calc(var(--nav-h) + env(safe-area-inset-bottom));
+        z-index: 40;
+        margin-left: calc(var(--gutter) * -1);
+        margin-right: calc(var(--gutter) * -1);
+        gap: var(--space-xs) var(--space-s);
+        padding: var(--space-xs) var(--gutter);
+        background: var(--color-bg);
+        border-top: var(--header-border);
+    }
+
+    /* Boutons compacts : moins hauts, texte plus petit, zone tactile de 40 px */
+    .actions .btn {
+        min-height: 40px;
+        padding: var(--space-xs) var(--space-m);
+        font-size: var(--fs-small);
+    }
+
+    .actions .result-count {
+        font-size: 11px;
+    }
+
+    /* Accueil : le compteur sur toute la largeur, puis les deux boutons côte à côte */
+    .filters .actions {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        text-align: center;
+    }
+
+    .filters .actions .result-count {
+        grid-column: 1 / -1;
+        order: -2;
+    }
+
+    .filters .actions .btn-ghost {
+        padding-left: var(--space-xs);
+        padding-right: var(--space-xs);
+        color: var(--color-muted);
+    }
+
+    .screen>.container>.actions {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+    }
+
+    .actions .btn {
+        white-space: nowrap;
+    }
+
+    /* La barre du bas remplace ces liens sur Résultats et Comparaison */
+    #resultats .back-link,
+    #comparaison .back-link,
+    #resultats .section-head .btn-secondary {
+        display: none;
+    }
+
+    .back-link {
+        margin-bottom: var(--space-m);
+        padding: var(--space-xs) var(--space-s);
+        font-size: var(--fs-small);
+    }
+
+    /* Comparaison : on fait défiler les appareils, la colonne des critères reste fixe */
+    .compare-table th[scope="row"],
+    .compare-table .crit-head {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        width: 112px;
+        min-width: 112px;
+        max-width: 112px;
+        background: var(--table-bg);
+        box-shadow: 1px 0 0 var(--color-border);
+    }
+
+    .compare-table thead th:not(.crit-head),
+    .compare-table td {
+        min-width: 150px;
+    }
+
+    .product-media.small {
+        width: 140px;
+    }
 }
 
 /* Tablette : ≥ 768px

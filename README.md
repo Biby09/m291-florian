@@ -10,7 +10,7 @@ Je suis Florian et heureux d'être en FPA 2ème
 
 Dossier design (Note 1) : [design/](design/)
 
-Intégration HTML/CSS (e3-1) : [e3/e3-1/1-filtres.html](e3/e3-1/1-filtres.html) — écran d'accueil, puis résultats, comparaison et fiche appareil
+Application Focale : [app/index.html](app/index.html) — écran d'accueil, puis résultats, comparaison et fiche appareil
 
 ## Comment me trouver
 
@@ -21,3 +21,5 @@ Intégration HTML/CSS (e3-1) : [e3/e3-1/1-filtres.html](e3/e3-1/1-filtres.html) 
 ## En ligne
 
 Page profil : https://biby09.github.io/m291-florian/
+
+Application Focale : https://biby09.github.io/m291-florian/app/

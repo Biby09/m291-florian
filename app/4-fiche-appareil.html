@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Fiche appareil · Focale</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,13 +11,13 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="1-filtres.html">Focale<span class="logo-dot">.</span></a>
-      <form class="search" role="search">
-        <label for="q" class="visually-hidden">Rechercher un appareil</label>
-        <input id="q" type="search" placeholder="Rechercher un appareil, une monture…">
+      <a class="logo" href="index.html">Focale<span class="logo-dot">.</span></a>
+      <form class="search" role="search" action="2-resultats.html">
+        <label for="recherche" class="visually-hidden">Chercher un appareil, une marque ou une monture</label>
+        <input id="recherche" name="q" type="search" placeholder="Rechercher un appareil, une monture…">
       </form>
       <nav aria-label="Navigation principale">
-        <a class="compare-link" href="3-comparaison.html">Comparateur <span class="badge" aria-label="3 appareils">3</span></a>
+        <a class="compare-link" href="3-comparaison.html">Comparateur <span class="badge" hidden>0</span></a>
       </nav>
     </div>
   </header>
@@ -26,37 +26,52 @@
     <section class="screen" id="fiche" aria-labelledby="t-fiche">
       <div class="container">
         <p class="screen-label">4. Fiche appareil</p>
-        <a class="back-link" href="3-comparaison.html">← Retour à la comparaison</a>
-        <div class="product-hero">
-          <div class="product-media large" role="img" aria-label="Illustration de l'Appareil 1"><svg class="camera-illu" viewBox="0 0 120 84" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M10 26 h26 l4 -12 h24 l4 12 h42 a6 6 0 0 1 6 6 v40 a6 6 0 0 1 -6 6 h-100 a6 6 0 0 1 -6 -6 v-40 a6 6 0 0 1 6 -6 z"/><path d="M84 26 v-6 h16 v6"/><circle cx="54" cy="52" r="23"/><circle cx="54" cy="52" r="16" stroke-width="2"/><circle cx="54" cy="52" r="9"/><path d="M4 36 h8 M4 62 h8" stroke-width="2.5"/></g><circle cx="54" cy="52" r="3.5" fill="currentColor"/><rect x="92" y="34" width="12" height="7" rx="1.5" fill="currentColor"/></svg></div>
-          <div class="product-summary">
-            <h1 id="t-fiche">Appareil 1</h1>
-            <p class="product-mount">Plein format · Monture Sony E</p>
-            <ul class="tags"><li>33 Mpx</li><li>IBIS 5,5 IL</li><li>4K 60p</li></ul>
-            <aside class="price-box" aria-label="Prix et comparaison">
-              <p class="price-label">Prix</p>
-              <p class="price">2 499 CHF</p>
-              <button type="button" class="btn btn-primary btn-block">+ Comparer</button>
-            </aside>
+        <a class="back-link" id="lien-retour" href="2-resultats.html">← Retour aux résultats</a>
+        <p id="etat" class="etat" role="status"></p>
+        <div id="contenu-fiche" hidden>
+          <div class="product-hero">
+            <figure class="fiche-photo">
+              <div class="product-media large avec-photo" id="fiche-media"></div>
+              <figcaption class="photo-credit" id="fiche-credit"></figcaption>
+            </figure>
+            <div class="product-summary">
+              <h1 id="t-fiche">Fiche appareil</h1>
+              <p class="product-mount" id="fiche-monture"></p>
+              <ul class="tags" id="fiche-tags"></ul>
+              <aside class="price-box" aria-label="Prix et comparaison">
+                <p class="price-label">Prix de lancement</p>
+                <p class="price" id="fiche-prix"></p>
+                <a class="btn btn-primary btn-block" id="fiche-comparer" href="3-comparaison.html">+ Ajouter à la comparaison</a>
+              </aside>
+            </div>
           </div>
-        </div>
-        <div class="product-details">
-          <section class="specs" aria-labelledby="t-specs">
-            <h2 id="t-specs">Specs</h2>
-            <dl class="spec-list"><div><dt>Monture</dt><dd>Sony E</dd></div><div><dt>Capteur</dt><dd>Plein format (35,9 × 23,9 mm)</dd></div><div><dt>Résolution</dt><dd>33 Mpx</dd></div><div><dt>Plage dynamique</dt><dd>14,7 IL</dd></div><div><dt>Collimateurs AF</dt><dd>759</dd></div><div><dt>Stabilisation (IBIS)</dt><dd>5,5 IL (norme CIPA)</dd></div><div><dt>Plage ISO native</dt><dd>100 – 51 200</dd></div><div><dt>Rafale</dt><dd>10 i/s</dd></div><div><dt>Vidéo</dt><dd>4K 60p</dd></div></dl>
-          </section>
-          <section class="bench" aria-labelledby="t-bench">
-            <h2 id="t-bench">Benchmarks</h2>
-            <ul class="bench-list"><li><div class="bench-row"><span>Plage dynamique</span><strong>14,7 IL</strong></div><div class="bench-bar" role="img" aria-label="Plage dynamique : 14,7 IL"><span style="--v:86%"></span></div></li><li><div class="bench-row"><span>Précision AF en suivi</span><strong>94 %</strong></div><div class="bench-bar" role="img" aria-label="Précision AF en suivi : 94 %"><span style="--v:94%"></span></div></li><li><div class="bench-row"><span>Bruit à 6 400 ISO</span><strong>82 / 100</strong></div><div class="bench-bar" role="img" aria-label="Bruit à 6 400 ISO : 82 / 100"><span style="--v:82%"></span></div></li><li><div class="bench-row"><span>Autonomie (norme CIPA)</span><strong>580 vues</strong></div><div class="bench-bar" role="img" aria-label="Autonomie (norme CIPA) : 580 vues"><span style="--v:58%"></span></div></li><li><div class="bench-row"><span>Rafale réelle en RAW</span><strong>9,8 i/s</strong></div><div class="bench-bar" role="img" aria-label="Rafale réelle en RAW : 9,8 i/s"><span style="--v:49%"></span></div></li></ul>
-            <p class="note">Mesures en laboratoire, avec le même protocole pour chaque appareil.</p>
-          </section>
+          <div class="product-details">
+            <section class="specs" aria-labelledby="t-specs">
+              <h2 id="t-specs">Specs</h2>
+              <dl class="spec-list" id="fiche-specs"></dl>
+            </section>
+            <section class="specs" aria-labelledby="t-fonctions">
+              <h2 id="t-fonctions">Fonctions</h2>
+              <dl class="spec-list" id="fiche-fonctions"></dl>
+              <p class="note">Données des fiches techniques officielles. Les règles de mesure sont les mêmes pour toutes les marques.</p>
+            </section>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Navigation mobile : barre fixe en bas de l'écran (cachée à partir de 768 px) -->
+  <nav class="nav-mobile" aria-label="Navigation mobile">
+    <a class="nav-mobile-lien" id="nav-filtres" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>Filtres</span></a>
+    <a class="nav-mobile-lien" id="nav-resultats" href="2-resultats.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg><span>Résultats</span></a>
+    <a class="nav-mobile-lien compare-link" id="nav-comparer" href="3-comparaison.html"><span class="nav-mobile-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="7" height="14"/><rect x="14" y="5" width="7" height="14"/></svg><span class="badge" hidden>0</span></span><span>Comparer</span></a>
+  </nav>
+
   <footer class="site-footer">
-    <div class="container"><p>Focale · données mises à jour le 25.09.2026</p></div>
+    <div class="container"><p>Focale · données mises à jour le 25.09.2026 · <a href="credits.html">Crédits photos</a></p></div>
   </footer>
+  <script src="js/outils.js"></script>
+  <script src="js/fiche.js"></script>
 </body>
 </html>

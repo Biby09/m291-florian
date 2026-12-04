@@ -23,6 +23,8 @@ Méthode en 6 questions appliquée au brief (écrans 1. Filtres, 2. Résultats, 
 | `video10Bits` | Filtres, Fiche | filtrer (Vidéo 10 bits), afficher | vrai/faux | non | `true` |
 | `videoLog` | Filtres, Fiche | filtrer (Vidéo Profil Log), afficher | vrai/faux | non | `true` |
 | `prixLancementUsd` | Filtres, Résultats, Comparaison, Fiche | filtrer (curseur Prix), trier, afficher | nombre | non | `2499` |
+| `image` | Résultats, Comparaison, Fiche | afficher (photo de l'appareil) | texte (chemin du fichier) | oui | `"img/sony-alpha-7-iv.jpg"` |
+| `imageCredit` | Fiche, Crédits photos | afficher (auteur et licence, obligatoires) | texte | non | `"Photo : Henry Söderlund, CC BY 2.0, Wikimedia Commons"` |
 
 ## Règles de mesure (pour que les fiches soient comparables entre marques)
 
@@ -36,6 +38,7 @@ Toutes les valeurs viennent des fiches techniques officielles des fabricants, bo
 - **videoMax** : la plus haute définition enregistrée **dans le boîtier**, avec sa cadence maximale. `"Aucune"` si l'appareil ne filme pas.
 - **video4k60p / video10Bits / videoLog** : enregistrement **interne** (pas seulement via un enregistreur HDMI externe). Le 4K 60p compte même avec un recadrage.
 - **prixLancementUsd** : prix officiel de lancement aux États-Unis, en dollars, boîtier nu. C'est le seul prix public, daté et identique pour toutes les marques ; les prix en CHF varient selon les revendeurs.
+- **image / imageCredit** : photos libres de droits de Wikimedia Commons (CC0, CC BY ou CC BY-SA), réduites et rangées dans `app/img/`. La licence oblige à citer l'auteur : voir `app/credits.html`. Une fiche sans photo a `"image": ""` et affiche le dessin.
 
 ## Valeurs autorisées
 

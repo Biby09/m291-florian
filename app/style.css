@@ -765,6 +765,10 @@ input[type="checkbox"]:checked {
     transition: border-color .15s;
 }
 
+.product-card {
+    cursor: pointer; /* toute la carte coche sa case (app.js) */
+}
+
 .product-card:hover {
     border-color: var(--card-border-hover);
 }
@@ -1394,5 +1398,59 @@ a.btn-round {
 
     .product-details {
         grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Micro-interactions (semaine 13)
+   1. Boutons : la couleur glisse au clic, un halo au survol (« ceci se clique »)
+   2. Cartes : elles apparaissent en fondu (« la liste a changé »)
+   3. « Aucun appareil ne correspond » : il apparaît en fondu (« la recherche a répondu »)
+   ========================================================================== */
+.btn,
+.btn-round {
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Le halo seulement avec une souris : au doigt, un :hover resterait collé */
+@media (hover: hover) {
+
+    .btn:hover,
+    .btn-round:hover {
+        box-shadow: 0 0 0 4px rgba(255, 91, 31, 0.35);
+    }
+}
+
+@keyframes apparaitre {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.product-card {
+    animation: apparaitre 0.25s ease-out;
+}
+
+#aucun-resultat {
+    animation: apparaitre 0.25s ease-out;
+}
+
+/* Rien ne bouge si l'appareil demande moins de mouvement (garder ce bloc à la fin du fichier) */
+@media (prefers-reduced-motion: reduce) {
+
+    .btn,
+    .btn-round,
+    .product-card {
+        transition: none;
+    }
+
+    .product-card,
+    #aucun-resultat {
+        animation: none;
     }
 }

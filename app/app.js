@@ -127,6 +127,14 @@ function afficherLieux(liste) {
 
     corps.append(selection, monture, specsPhoto, specsVideo, prix);
     carte.append(illustration, corps);
+
+    // Toute la carte se clique pour la sélectionner : son survol ne promet pas un clic qui n'existe pas
+    carte.addEventListener("click", function (event) {
+      if (event.target.closest("input, label, a")) {
+        return; // la case et son nom gèrent déjà le clic
+      }
+      caseACocher.click();
+    });
     element.append(carte);
     conteneur.append(element);
   }

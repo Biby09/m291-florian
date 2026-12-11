@@ -2,11 +2,8 @@
    Chaque .range contient deux <input type="range"> superposés.
    - data-unit  : unité affichée (ex. "Mpx")
    - data-steps : liste de paliers (ex. ISO) ; les curseurs donnent alors l'indice du palier
-   Le texte au-dessus (.range-output) et les champs Min / Max restent synchronisés. */
-
-function formaterNombre(n) {
-    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-}
+   Le texte au-dessus (.range-output) et les champs Min / Max restent synchronisés.
+   formaterNombre vient de js/outils.js, chargé avant ce fichier. */
 
 document.querySelectorAll(".range").forEach(function (range) {
     const [curseurMin, curseurMax] = range.querySelectorAll(".range-input");

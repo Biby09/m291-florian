@@ -167,6 +167,8 @@
 
 html {
     -webkit-text-size-adjust: 100%;
+    /* Un élément atteint au clavier (Tab) ou par une ancre ne se cache pas sous le header collé */
+    scroll-padding-top: 120px;
 }
 
 body {
@@ -235,7 +237,11 @@ a {
 
 /* Header (mobile : recherche sous le logo et la nav)
    ========================================================================== */
+/* Le header reste collé en haut de l'écran pendant le défilement */
 .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
     background: var(--header-bg);
     color: var(--header-text);
     border-bottom: var(--header-border);
